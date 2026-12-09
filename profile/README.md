@@ -74,35 +74,17 @@ Maintainer: [David Liptak](https://github.com/dliptak001).
 | Symbol / term | Meaning |
 |---------------|---------|
 | DIM | Dimension of the Boolean hypercube. A vertex address is DIM bits long. |
-| N | Number of vertices on the cube. N = 2ᵈⁱᵐ. |
-| 2ᵈⁱᵐ | Two raised to DIM. The vertex count. |
+| N | Number of vertices. N = 2ᵈⁱᵐ. |
 | vertex | One site on the cube, named by a DIM-bit address. |
-| XOR | Bitwise exclusive or. The neighbor along one axis is the vertex address XOR a mask with one bit set. |
-| diameter | The longest shortest path between two vertices. On this cube it equals DIM. |
+| XOR | Bitwise exclusive or. Flipping one bit of an address steps to a neighbor. |
 | Hamming distance | The number of bits in which two addresses differ. |
-| Hamming ball | The set of vertices within a chosen Hamming distance of a center. HypercubeHopfield attends inside this set. |
-| antipode | The vertex whose address is the bitwise complement of a given vertex: the opposite corner of the cube. |
-| etalon | The mixing stage in HypercubeEtalon and HypercubeCascade. It reflects a field between each vertex and its antipode. |
+| Hamming ball | The vertices within a chosen Hamming distance of a center. |
+| antipode | The opposite corner of the cube. Every bit of the address is flipped. |
+| etalon | A mix that reflects a field between each vertex and its antipode. |
 | reservoir | A recurrent network whose weights are drawn once and then held fixed. |
-| delay line | In HypercubeESN, the short record of one vertex's own past states. A lag is one entry in that record. |
-| readout | The trained map from a field on the cube to the target. In this family it is usually a small HypercubeCNN. |
-| softmax attention | Retrieval by a normalized exponential over stored patterns. HypercubeHopfield computes it inside a Hamming ball. |
-| k | In HypercubeWorldModel, the dimension of the face kept as the latent code. k is smaller than DIM. |
-| 2ᵏ | Length of that code: the first 2ᵏ vertices of the view cube. |
-| face | A subcube. The k-face used as the code is the set of vertices whose addresses fit in k bits. |
-| shaper | The job of HypercubeHopfield1984. The settle returns the input pulled part of the way toward stored experience. |
-| HypercubeCNN | Shared-weight convolutional network on the cube, and the usual trained readout in the family. |
-| HypercubeLCN | Locally connected network on the cube. Every edge weight trains. |
-| HypercubeESN | Echo-state reservoir on the cube, with a delay line at each vertex and a HypercubeCNN readout. |
-| HypercubeRC | The predecessor of HypercubeESN. Renamed, and no longer maintained. |
-| FractalHypercubeRC | Nested echo-state reservoirs on a 3-dimensional cube. Published as a negative result. |
-| HypercubeEtalon | Static-field model whose frozen stage is one antipodal reflection. |
-| HypercubeWTF | Static-field model whose frozen stage is a short synthetic reservoir orbit. |
-| HypercubeCascade | Static-field model that runs the etalon and then the synthetic orbit. |
-| HypercubeHopfield | Modern Hopfield network with attention restricted to a Hamming ball. |
-| HypercubeHopfield1984 | Hopfield's 1984 graded network on the cube, used as a shaper. |
-| HypercubeWorldModel | World model: frozen reservoir encoders and a locally connected predictor of the latent code under an action. |
-| HypercubeAIData | Dataset releases for the family. The published set is RamanSpectraLCOHard. |
-| RamanSpectraLCOHard | 10,000 training and 2,000 validation Raman spectra, 2,048 points each, with baseline and peak files. |
-| dliptak001 | The GitHub account that holds the public repositories. |
-| Apache License 2.0 | The license of the code repositories. |
+| delay line | One vertex's own recent past, kept so a chosen lag can be read directly. |
+| readout | The trained map from a field on the cube to the target. |
+| k | Dimension of the face kept as a latent code. Smaller than DIM. |
+| 2ᵏ | Length of that code. |
+| face | A subcube. The latent code is one face of the view cube. |
+| shaper | The settle returns the input pulled part of the way toward what has been stored. |
