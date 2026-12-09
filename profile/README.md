@@ -6,7 +6,15 @@ Machine learning on the Boolean hypercube. The libraries here share one graph: a
 
 A Boolean hypercube of dimension DIM has N = 2ᵈⁱᵐ vertices. A vertex is a DIM-bit address. The neighbor along one axis is the address that differs in that single bit, which is the address XOR a one-bit mask. Every vertex has DIM neighbors. The longest shortest path on the graph, its diameter, is DIM, so a local wiring still reaches any vertex in a handful of hops. The edge list is never stored. The same DIM builds the same graph in C++ and in Python.
 
-That neighborhood is the wiring for the whole family. Convolution learns one local rule and applies it at every vertex. Every vertex has the same local picture, so one small set of weights serves the whole cube, and that set stays the same size when the cube grows to 2ᵈⁱᵐ sites. A locally connected network learns a separate weight on every edge. That is the wiring for a field whose law depends on the address: a shared rule computes the same way at every vertex, and a weight on each edge can learn a law that changes with the place. A reservoir draws its weights once and holds them. The state is what moves, gathering along the edges, and a signal can cross the cube in DIM steps because that is the diameter. The learned part is the readout. The modern Hopfield network takes those bit-flips outward into a Hamming ball and attends inside it. The ball is what near means on this graph, so a retrieval compares each vertex with the addresses a few flips away, and those addresses are named by XOR.
+That neighborhood is the wiring for the whole family.
+
+Convolution uses one small set of weights at every vertex. The cube can grow to 2ᵈⁱᵐ vertices and the number of weights stays the same. The same local pattern means the same thing everywhere.
+
+A locally connected network gives each edge its own weight and trains all of them. The rule at one vertex can differ from the rule at another. That matters when the address is part of the signal, and two places on the cube should be allowed to disagree.
+
+A reservoir picks the edge weights once and does not train them. Each step, a vertex mixes in the values at its neighbors. The cube is only DIM steps across, so that mix reaches everywhere quickly. Only the readout is trained: the small network that reads the result.
+
+HypercubeHopfield looks past the immediate neighbors, out to every vertex a few bit-flips away. On this cube, those are the nearby vertices. Flipping bits finds them. No connection table is stored.
 
 ## Learned networks
 
