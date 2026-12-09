@@ -6,7 +6,7 @@ Machine learning on the Boolean hypercube. The libraries here share one graph: a
 
 A Boolean hypercube of dimension DIM has N = 2ᵈⁱᵐ vertices. A vertex is a DIM-bit address. The neighbor along one axis is the address that differs in that single bit, which is the address XOR a one-bit mask. Every vertex has DIM neighbors. The longest shortest path on the graph, its diameter, is DIM, so a local wiring still reaches any vertex in a handful of hops. The edge list is never stored. The same DIM builds the same graph in C++ and in Python.
 
-That neighborhood is the wiring for the whole family. A convolution taps it with one shared set of weights. A locally connected network trains a separate weight on every edge. A reservoir gathers over it. A Hopfield network attends inside the Hamming ball grown from it.
+That neighborhood is the wiring for the whole family. Convolution learns one local rule and applies it at every vertex. A locally connected network learns a separate weight on every edge, so the rule can differ from site to site. A reservoir draws its weights once and holds them, and the state gathers along the edges. A Hopfield network follows those bit-flips outward into a Hamming ball and attends over the vertices inside it.
 
 ## Learned networks
 
