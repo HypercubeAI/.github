@@ -1,12 +1,34 @@
 # HypercubeAI
 
-Machine learning on the Boolean hypercube. The libraries here share one graph: a cube whose edges are computed by XOR, with floating-point values living on the vertices. Each repository is a C++ core. Where a wheel is published, there is a Python SDK beside it. The code is in the public repositories of [David Liptak](https://github.com/dliptak001). This page is the map of that work.
+### Exploring the Boolean Hypercube as a Neural Computational Substrate
 
-## The cube
+**HypercubeAI** is an experimental artificial intelligence ecosystem built around a fundamental architectural question:
 
-A Boolean hypercube of dimension DIM has N = 2ᵈⁱᵐ vertices. A vertex is a DIM-bit address. The neighbor along one axis is the address that differs in that single bit, which is the address XOR a one-bit mask. Every vertex has DIM neighbors. The longest shortest path on the graph, its diameter, is DIM, so a local wiring still reaches any vertex in a handful of hops. The edge list is never stored. The same DIM builds the same graph in C++ and in Python.
+> **Can a neural network maintain sparse, mathematically predictable connectivity while enabling information to traverse large networks through remarkably short paths?**
 
-That neighborhood is the wiring for the whole family.
+The Boolean hypercube offers an elegant mathematical foundation for exploring this question.
+
+In an `n`-dimensional hypercube, `N = 2^n` vertices are connected through a regular topology in which each vertex has exactly `n` neighbors. Connections are determined directly from binary vertex addresses using bitwise XOR operations, eliminating the need to explicitly store the graph's connectivity.
+
+Most importantly, the maximum shortest-path distance between any two vertices is only `n = log₂(N)`.
+
+This creates a compelling combination of structural properties:
+
+- **Sparse connectivity:** Each vertex connects to only `log₂(N)` neighbors.
+- **Short communication paths:** Any two vertices are separated by at most `log₂(N)` edges.
+- **Implicit topology:** Neighbor relationships are calculated using inexpensive bitwise operations rather than stored adjacency structures.
+- **Uniform geometry:** Every vertex has identical connectivity and equivalent structural properties.
+- **Scalable organization:** Network size grows exponentially with dimension, while vertex degree and graph diameter grow logarithmically.
+
+For perspective, a hypercube containing **1,048,576 vertices requires only 20 neighbors per vertex, yet no two vertices are more than 20 edges apart.**
+
+HypercubeAI investigates whether these mathematical properties can provide a useful foundation for neural computation.
+
+Rather than treating the hypercube as a specialized component of one neural network, the ecosystem explores it as a **shared computational substrate** supporting multiple learning paradigms, including convolutional neural networks, reservoir computing, recurrent dynamics, associative memory, and predictive modeling.
+
+The central hypothesis is that **network topology itself can contribute to computational efficiency, information propagation, and learning behavior**, potentially enabling neural architectures that balance sparse local computation with efficient global communication.
+
+HypercubeAI is an ongoing research and engineering effort. Its purpose is not to claim superiority over conventional neural architectures, but to investigate where the distinctive properties of Boolean hypercube geometry offer measurable advantages.
 
 ## Learned networks
 
