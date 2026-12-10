@@ -8,14 +8,6 @@ A Boolean hypercube of dimension DIM has N = 2ᵈⁱᵐ vertices. A vertex is a 
 
 That neighborhood is the wiring for the whole family.
 
-Convolution uses one small set of weights at every vertex. The cube can grow to 2ᵈⁱᵐ vertices and the number of weights stays the same. The same local pattern means the same thing everywhere.
-
-A locally connected network gives each edge its own weight and trains all of them. The rule at one vertex can differ from the rule at another. That matters when the address is part of the signal, and two places on the cube should be allowed to disagree.
-
-A reservoir picks the edge weights once and does not train them. Each step, a vertex mixes in the values at its neighbors. The cube is only DIM steps across, so that mix reaches everywhere quickly. Only the readout is trained: the small network that reads the result.
-
-HypercubeHopfield looks past the immediate neighbors, out to every vertex a few bit-flips away. On this cube, those are the nearby vertices. Flipping bits finds them. No connection table is stored.
-
 ## Learned networks
 
 [HypercubeCNN](https://github.com/dliptak001/HypercubeCNN) is a convolutional network on the cube. Each channel is a field of N values. At every vertex a layer applies one shared set of taps, the vertex itself and its DIM neighbors, and the stack trains by backpropagation. The reservoirs and the static-field libraries use this network as their readout, so the learned part of those models speaks the same geometry as the stage in front of it. The Python package is [`hypercube-cnn`](https://pypi.org/project/hypercube-cnn/).
