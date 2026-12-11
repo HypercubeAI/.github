@@ -394,6 +394,8 @@ The research therefore focuses on understanding:
 
 The ecosystem includes successful implementations, ongoing experiments, and documented negative results.
 
+The goal is not to replace established neural architectures by assumption, but to discover where the Boolean hypercube offers a meaningful computational advantage.
+
 ---
 
 ## Getting Started
