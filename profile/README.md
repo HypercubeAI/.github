@@ -6,107 +6,479 @@
 
 > **Can a neural network maintain sparse, mathematically predictable connectivity while enabling information to traverse large networks through remarkably short paths?**
 
-The Boolean hypercube offers an elegant mathematical foundation for exploring this question.
+The Boolean hypercube offers an intriguing foundation for exploring this question.
 
-In an `n`-dimensional hypercube, `N = 2^n` vertices are connected through a regular topology in which each vertex has exactly `n` neighbors. Connections are determined directly from binary vertex addresses using bitwise XOR operations, eliminating the need to explicitly store the graph's connectivity.
-
-Most importantly, the maximum shortest-path distance between any two vertices is only `n = log₂(N)`.
-
-This creates a compelling combination of structural properties:
-
-- **Sparse connectivity:** Each vertex connects to only `log₂(N)` neighbors.
-- **Short communication paths:** Any two vertices are separated by at most `log₂(N)` edges.
-- **Implicit topology:** Neighbor relationships are calculated using inexpensive bitwise operations rather than stored adjacency structures.
-- **Uniform geometry:** Every vertex has identical connectivity and equivalent structural properties.
-- **Scalable organization:** Network size grows exponentially with dimension, while vertex degree and graph diameter grow logarithmically.
-
-For perspective, a hypercube containing **1,048,576 vertices requires only 20 neighbors per vertex, yet no two vertices are more than 20 edges apart.**
-
-HypercubeAI investigates whether these mathematical properties can provide a useful foundation for neural computation.
-
-Rather than treating the hypercube as a specialized component of one neural network, the ecosystem explores it as a **shared computational substrate** supporting multiple learning paradigms, including convolutional neural networks, reservoir computing, recurrent dynamics, associative memory, and predictive modeling.
+Rather than designing connectivity separately for each neural architecture, HypercubeAI investigates whether a common mathematical topology can support multiple forms of neural computation, including convolutional networks, reservoir computing, associative memory, and predictive modeling.
 
 The central hypothesis is that **network topology itself can contribute to computational efficiency, information propagation, and learning behavior**, potentially enabling neural architectures that balance sparse local computation with efficient global communication.
 
 HypercubeAI is an ongoing research and engineering effort. Its purpose is not to claim superiority over conventional neural architectures, but to investigate where the distinctive properties of Boolean hypercube geometry offer measurable advantages.
 
-## Learned networks
+---
 
-[HypercubeCNN](https://github.com/dliptak001/HypercubeCNN) is a convolutional network on the cube. Each channel is a field of N values. At every vertex a layer applies one shared set of taps, the vertex itself and its DIM neighbors, and the stack trains by backpropagation. The reservoirs and the static-field libraries use this network as their readout, so the learned part of those models speaks the same geometry as the stage in front of it. The Python package is [`hypercube-cnn`](https://pypi.org/project/hypercube-cnn/).
+## Why the Boolean Hypercube?
 
-[HypercubeLCN](https://github.com/dliptak001/HypercubeLCN) runs a deep network along the same edges and trains every weight. A field goes in, a stack of fields is written on the same vertices, and a field comes out. The cube is the whole model. The frozen-front-end libraries hold a random hypercube fixed and train a thin head. This one trains the cube. The Python package is [`hypercube-lcn`](https://pypi.org/project/hypercube-lcn/).
+The Boolean hypercube combines two properties that make it particularly interesting for neural computation: **sparse connectivity and short communication paths**.
 
-## Reservoirs for signals in time
+In an `n`-dimensional hypercube, `N = 2^n` vertices form a regular network in which each vertex has exactly `n` neighbors.
 
-[HypercubeESN](https://github.com/dliptak001/HypercubeESN) is an echo-state network on the cube. Each vertex carries a short delay line of its own past, and each update gathers from the single-bit-flip neighbors. A lag the model has to remember is one slice of that line. The reservoir weights are drawn once and held fixed. HypercubeCNN reads the resulting field on the same vertices. The Python package is [`hypercube-esn`](https://pypi.org/project/hypercube-esn/).
+More importantly, the maximum shortest-path distance between any two vertices is also `n = log₂(N)`.
 
-[HypercubeRC](https://github.com/dliptak001/HypercubeRC) is the reservoir computer this line started from. It has been renamed to HypercubeESN. The last published package is `hypercube-rc` 0.2.5, and the repository is no longer maintained. New work starts at HypercubeESN.
+This creates a compelling combination of structural properties:
 
-[FractalHypercubeRC](https://github.com/dliptak001/FractalHypercubeRC) replaced each vertex of a 3-dimensional cube with another cube of the same shape, nested to a depth from 1 to 5, with coupling in both directions between parent and child. The hypothesis was that the extra state inside each neuron would lengthen memory. Stacking sub-reservoirs deepened that state and did not lengthen the effective memory horizon enough to justify the cost. The repository was sunset on 14 May 2026 and is kept as a buildable record of that result.
+- **Sparse connectivity:** Each vertex connects to only `log₂(N)` neighbors.
+- **Short communication paths:** Any two vertices are separated by at most `log₂(N)` edges.
+- **Implicit topology:** Connections are calculated using bitwise XOR operations rather than stored adjacency structures.
+- **Uniform geometry:** Every vertex has identical connectivity and equivalent structural properties.
+- **Scalable organization:** Network size grows exponentially with dimension, while vertex degree and graph diameter grow logarithmically.
 
-## Static fields
+For perspective, a hypercube containing **1,048,576 vertices requires only 20 neighbors per vertex, yet no two vertices are more than 20 edges apart.**
 
-Spectra, sensor frames, and images arrive as one field, with no time axis of their own. Three libraries put a frozen hypercube stage in front of a small HypercubeCNN. Each one is aiming at a front end strong enough that the readout can stay a single convolutional layer, one channel, with no pooling.
+### How Connectivity Works
 
-[HypercubeEtalon](https://github.com/dliptak001/HypercubeEtalon) mixes the field by one reflection between each vertex and its antipode, the vertex at the opposite corner of the cube, and passes that field to the readout. The Python package is [`hypercube-etalon`](https://pypi.org/project/hypercube-etalon/).
+Each vertex is identified by a binary address. Two vertices are immediate neighbors when their addresses differ by exactly one bit.
 
-[HypercubeWTF](https://github.com/dliptak001/HypercubeWTF) drives a short synthetic orbit on a frozen reservoir and passes only the end state to the readout. The Python package is [`hypercube-wtf`](https://pypi.org/project/hypercube-wtf/).
+For example, in a four-dimensional hypercube:
 
-[HypercubeCascade](https://github.com/dliptak001/HypercubeCascade) runs the two stages in order. The etalon mixes the field, the reservoir drives a short synthetic orbit on that mix, and the same thin readout maps the end state. The Python package is [`hypercube-cascade`](https://pypi.org/project/hypercube-cascade/).
+```text
+Vertex: 0000
 
-## Associative memory
+Neighbors:
+    0001
+    0010
+    0100
+    1000
+```
 
-[HypercubeHopfield](https://github.com/dliptak001/HypercubeHopfield) stores patterns explicitly and retrieves them with softmax attention inside a Hamming ball on the cube. The ball is a set of XOR masks around the vertex. The Python package is [`hypercube-hopfield`](https://pypi.org/project/hypercube-hopfield/).
+Every neighbor can be calculated by flipping a single bit:
 
-[HypercubeHopfield1984](https://github.com/dliptak001/HypercubeHopfield1984) is Hopfield's 1984 graded network on the same graph. Each vertex holds a floating-point state, each edge a weight held between −1 and 1, and a settled state lies strictly between those bounds, the range of tanh. The caller shows the network a pattern. The pattern is the state the settle starts from, and it stays applied as a current for the whole settle. The weights pull toward stored experience. The current pulls toward the pattern. The state that comes back is the balance of those two pulls. A pattern the memory knows returns nearly as it arrived. A damaged one returns repaired toward its stored form. An unfamiliar one moves toward the nearest stored pattern by an amount that measures how familiar it is. The project names the job directly: a shaper, not a recall. Clean retrieval from a fragment belongs to HypercubeHopfield. The Python package is [`hypercube-hopfield1984`](https://pypi.org/project/hypercube-hopfield1984/).
+```cpp
+neighbor = vertex ^ (1 << dimension);
+```
 
-## A world model
+The shortest distance between any two vertices is simply the number of differing bits in their addresses, known as their **Hamming distance**.
 
-[HypercubeWorldModel](https://github.com/dliptak001/HypercubeWorldModel) learns how a latent code moves when an action is applied. Two frozen reservoir encoders sit on cubes of different sizes. The view encoder reads a field on the larger cube and keeps one face of it, the first 2ᵏ vertices for a k smaller than DIM, as the code of that field. A locally connected predictor learns the step from the code, under an action, to the next code. The core has no third-party dependencies. The Python package is [`hypercube-worldmodel`](https://pypi.org/project/hypercube-worldmodel/).
+These properties are mathematically guaranteed. Whether they translate into better learning, greater efficiency, or improved robustness is the question HypercubeAI seeks to investigate.
 
-## Data
+---
 
-[HypercubeAIData](https://github.com/dliptak001/HypercubeAIData) holds no source. The datasets ship as zip files on the repository's releases. The published set, RamanSpectraLCOHard, is Raman spectra with a ground-truth baseline and a separated peak component: 10,000 training spectra and 2,000 validation spectra, each 2,048 points long. The spectroscopy work in the family reads an unpacked copy of that release.
+## One Geometry, Multiple Neural Architectures
 
-## Catalog
+HypercubeAI is not a single neural network.
 
-| Library | What it is | Python package |
-|---------|------------|----------------|
-| [HypercubeCNN](https://github.com/dliptak001/HypercubeCNN) | Shared-weight convolution on the cube | [`hypercube-cnn`](https://pypi.org/project/hypercube-cnn/) |
-| [HypercubeLCN](https://github.com/dliptak001/HypercubeLCN) | The same edges, with every weight trained | [`hypercube-lcn`](https://pypi.org/project/hypercube-lcn/) |
-| [HypercubeESN](https://github.com/dliptak001/HypercubeESN) | Echo-state reservoir with a per-vertex delay line | [`hypercube-esn`](https://pypi.org/project/hypercube-esn/) |
-| [HypercubeRC](https://github.com/dliptak001/HypercubeRC) | The earlier reservoir, renamed to HypercubeESN; final package 0.2.5 | [`hypercube-rc`](https://pypi.org/project/hypercube-rc/) |
-| [FractalHypercubeRC](https://github.com/dliptak001/FractalHypercubeRC) | Nested reservoirs; a published negative result, sunset 14 May 2026 | — |
-| [HypercubeEtalon](https://github.com/dliptak001/HypercubeEtalon) | One antipodal reflection, then a thin CNN readout | [`hypercube-etalon`](https://pypi.org/project/hypercube-etalon/) |
-| [HypercubeWTF](https://github.com/dliptak001/HypercubeWTF) | A short synthetic orbit, then a thin CNN readout | [`hypercube-wtf`](https://pypi.org/project/hypercube-wtf/) |
-| [HypercubeCascade](https://github.com/dliptak001/HypercubeCascade) | Etalon, then synthetic orbit, then a thin CNN readout | [`hypercube-cascade`](https://pypi.org/project/hypercube-cascade/) |
-| [HypercubeHopfield](https://github.com/dliptak001/HypercubeHopfield) | Modern Hopfield retrieval on a Hamming ball | [`hypercube-hopfield`](https://pypi.org/project/hypercube-hopfield/) |
-| [HypercubeHopfield1984](https://github.com/dliptak001/HypercubeHopfield1984) | The 1984 graded Hopfield network, used as a shaper | [`hypercube-hopfield1984`](https://pypi.org/project/hypercube-hopfield1984/) |
-| [HypercubeWorldModel](https://github.com/dliptak001/HypercubeWorldModel) | Frozen encoders and a predictor of the code under an action | [`hypercube-worldmodel`](https://pypi.org/project/hypercube-worldmodel/) |
-| [HypercubeAIData](https://github.com/dliptak001/HypercubeAIData) | Datasets for the family, served as release assets | — |
+It is a collection of experimental architectures exploring different ways to perform neural computation on the Boolean hypercube.
 
-## The organization
+Some models learn their connections and transformations through backpropagation. Others use fixed recurrent networks to transform information before a smaller learned component interprets the result.
 
-HypercubeAI is the name on this page and the name the repositories already use for the family. The product repositories are published under [dliptak001](https://github.com/dliptak001), so clone URLs, workflows, and package metadata stay on the account where they were released. Issues and discussions live on each repository. The code repositories are released under the Apache License 2.0.
+Still others investigate associative memory, geometric transformations, or predictive models.
 
-Maintainer: [David Liptak](https://github.com/dliptak001).
+Despite their differences, these projects share a common idea:
 
-## Definitions
+**The hypercube is not merely a container for data. Its topology is an integral part of the computation.**
 
-| Symbol / term | Meaning |
-|---------------|---------|
-| DIM | Dimension of the Boolean hypercube. A vertex address is DIM bits long. |
-| N | Number of vertices. N = 2ᵈⁱᵐ. |
-| vertex | One site on the cube, named by a DIM-bit address. |
-| XOR | Bitwise exclusive or. Flipping one bit of an address steps to a neighbor. |
-| Hamming distance | The number of bits in which two addresses differ. |
-| Hamming ball | The vertices within a chosen Hamming distance of a center. |
-| antipode | The opposite corner of the cube. Every bit of the address is flipped. |
-| etalon | A mix that reflects a field between each vertex and its antipode. |
-| reservoir | A recurrent network whose weights are drawn once and then held fixed. |
-| delay line | One vertex's own recent past, kept so a chosen lag can be read directly. |
-| readout | The trained map from a field on the cube to the target. |
-| k | Dimension of the face kept as a latent code. Smaller than DIM. |
-| 2ᵏ | Length of that code. |
-| face | A subcube. The latent code is one face of the view cube. |
-| shaper | The settle returns the input pulled part of the way toward what has been stored. |
+The ecosystem currently explores five major areas:
+
+- **Learned neural networks:** Trainable convolutional and locally connected architectures.
+- **Reservoir computing:** Recurrent systems that transform and retain information over time.
+- **Static-field processing:** Geometric and dynamical transformations of data without a natural time dimension.
+- **Associative memory:** Networks that store, retrieve, or reshape patterns.
+- **World modeling:** Learning how internal representations change in response to actions.
+
+Each project approaches the same underlying geometry from a different computational perspective.
+
+---
+
+## Learned Neural Networks
+
+### [HypercubeCNN](https://github.com/dliptak001/HypercubeCNN)
+
+**Convolutional learning on the Boolean hypercube.**
+
+Conventional convolutional neural networks operate on spatial grids, such as the rows and columns of an image.
+
+HypercubeCNN replaces that grid with the vertices and edges of a Boolean hypercube.
+
+Each convolutional layer applies shared, trainable weights to a vertex and its immediate neighbors. Because the neighborhood structure is identical throughout the hypercube, the same convolution operation can be applied at every vertex.
+
+The network supports end-to-end training through backpropagation.
+
+HypercubeCNN also serves as the learned readout for several other projects in the ecosystem.
+
+This allows reservoir and preprocessing architectures to preserve hypercube geometry throughout their processing pipelines.
+
+**Python package:** `hypercube-cnn`
+
+### [HypercubeLCN](https://github.com/dliptak001/HypercubeLCN)
+
+**A fully trainable, locally connected neural network.**
+
+HypercubeLCN explores what happens when the hypercube itself becomes the trainable network.
+
+Unlike architectures that use fixed reservoir weights, HypercubeLCN trains its connections directly.
+
+Information moves through successive layers of vertex states, with learned transformations operating along the hypercube's edges.
+
+The objective is to investigate whether structured, sparse connectivity can support effective deep learning without requiring dense connections between neurons.
+
+**Python package:** `hypercube-lcn`
+
+---
+
+## Reservoir Computing
+
+Reservoir computing separates neural computation into two stages:
+
+1. A recurrent network transforms incoming information through its internal dynamics.
+2. A trained readout interprets the resulting state.
+
+The recurrent network, called the **reservoir**, typically uses weights that are initialized once and then held fixed.
+
+This allows the reservoir to generate complex representations without requiring backpropagation through its recurrent connections.
+
+HypercubeAI investigates how Boolean hypercube geometry can support this approach.
+
+### [HypercubeESN](https://github.com/dliptak001/HypercubeESN)
+
+**Echo-state reservoir computing with structured connectivity and explicit temporal memory.**
+
+HypercubeESN places reservoir neurons on the vertices of a Boolean hypercube.
+
+Each neuron communicates with its XOR-addressed neighbors and maintains a short history of its own previous states.
+
+These per-neuron delay lines provide explicit access to past information, allowing the system to represent temporal relationships at different delays.
+
+The reservoir weights remain fixed while a HypercubeCNN readout learns to interpret the resulting state.
+
+Because both components operate on the same hypercube, the reservoir's output does not need to be remapped onto an unrelated geometry.
+
+HypercubeESN explores the combination of:
+
+- Sparse, deterministic recurrent connectivity.
+- Nonlinear reservoir dynamics.
+- Explicit temporal memory.
+- Topology-preserving convolutional readout.
+
+**Python package:** `hypercube-esn`
+
+### Earlier Reservoir Experiments
+
+Two earlier projects document the development of this research direction.
+
+#### [HypercubeRC](https://github.com/dliptak001/HypercubeRC)
+
+The original hypercube reservoir computing implementation.
+
+This project has been renamed to HypercubeESN and is no longer maintained.
+
+The final published version is `hypercube-rc 0.2.5`.
+
+New development should use HypercubeESN.
+
+#### [FractalHypercubeRC](https://github.com/dliptak001/FractalHypercubeRC)
+
+An experiment in hierarchical reservoir computing.
+
+This architecture placed smaller hypercube reservoirs inside the vertices of a larger hypercube, creating nested recurrent structures.
+
+The hypothesis was that additional internal state would extend the reservoir's effective memory.
+
+Experiments showed that the increased complexity did not provide enough improvement in memory retention to justify its computational cost.
+
+The project was discontinued on May 14, 2026, but remains available as a documented negative result.
+
+Negative results are an important part of the HypercubeAI research process: not every mathematically interesting architecture produces a practical advantage.
+
+---
+
+## Processing Static Data
+
+Not all information arrives as a sequence.
+
+Spectra, images, sensor measurements, and other high-dimensional observations often represent a complete field captured at a single moment.
+
+Traditional reservoir computing is naturally suited to temporal data, where successive inputs drive the network through time.
+
+HypercubeAI explores whether reservoir dynamics and geometric transformations can also produce useful representations of static data.
+
+Three projects investigate complementary approaches.
+
+Each places a fixed transformation stage before a small HypercubeCNN readout.
+
+The shared design objective is to investigate whether the preprocessing stage can extract useful structure while keeping the learned readout simple.
+
+### [HypercubeEtalon](https://github.com/dliptak001/HypercubeEtalon)
+
+**Static-field transformation through antipodal geometry.**
+
+Every vertex in a Boolean hypercube has a unique opposite vertex called its **antipode**.
+
+The antipode is found by flipping every bit of the vertex's address.
+
+HypercubeEtalon uses this relationship to transform a field through a reflection-like mixing operation between opposite vertices.
+
+The transformed field is then passed to a small HypercubeCNN readout.
+
+This project investigates whether the hypercube's global geometric symmetry can produce useful representations without requiring recurrent dynamics.
+
+**Python package:** `hypercube-etalon`
+
+### [HypercubeWTF](https://github.com/dliptak001/HypercubeWTF)
+
+**Transforming static data through synthetic reservoir dynamics.**
+
+HypercubeWTF approaches static data from a different perspective.
+
+Instead of processing the input directly, it places the field onto a frozen hypercube reservoir and allows the reservoir to evolve through a short sequence of internal updates.
+
+This creates a form of **synthetic time**.
+
+The input itself does not change, but the reservoir's internal state evolves as information propagates through the hypercube.
+
+After this evolution, a HypercubeCNN readout learns from the resulting state.
+
+The central research question is whether nonlinear reservoir dynamics can reveal useful features in static data that are not readily available through direct feedforward processing.
+
+**Python package:** `hypercube-wtf`
+
+### [HypercubeCascade](https://github.com/dliptak001/HypercubeCascade)
+
+**Combining geometric transformation with reservoir dynamics.**
+
+HypercubeCascade brings the previous two approaches together.
+
+Processing occurs in three stages:
+
+1. HypercubeEtalon transforms the input through antipodal mixing.
+2. A frozen hypercube reservoir evolves the transformed field through synthetic time.
+3. A HypercubeCNN readout interprets the final state.
+
+The objective is to investigate whether geometric preprocessing and nonlinear dynamics provide complementary benefits.
+
+**Python package:** `hypercube-cascade`
+
+---
+
+## Associative Memory
+
+Associative memory systems attempt to recover or transform information using previously stored patterns.
+
+Unlike conventional classifiers, these systems are concerned with relationships between an input and a collection of learned or stored experiences.
+
+HypercubeAI explores two different approaches to associative memory.
+
+### [HypercubeHopfield](https://github.com/dliptak001/HypercubeHopfield)
+
+**Pattern retrieval using modern Hopfield-style attention.**
+
+HypercubeHopfield stores patterns and retrieves them using attention over neighborhoods defined by Hamming distance.
+
+These neighborhoods, called **Hamming balls**, contain vertices within a specified number of bit changes from a central vertex.
+
+The architecture investigates how associative retrieval can operate within the regular geometry of the Boolean hypercube.
+
+**Python package:** `hypercube-hopfield`
+
+### [HypercubeHopfield1984](https://github.com/dliptak001/HypercubeHopfield1984)
+
+**Classical Hopfield dynamics for pattern shaping and reconstruction.**
+
+This project revisits the graded-response Hopfield network introduced in 1984, adapting its dynamics to hypercube connectivity.
+
+Each vertex maintains a continuous state, and weighted connections influence how the network evolves toward a stable configuration.
+
+An input pattern is applied as a persistent external influence while the network settles.
+
+The resulting state reflects a balance between the supplied input and previously stored patterns.
+
+This produces behavior that differs from direct pattern retrieval:
+
+- Familiar patterns tend to remain close to their original form.
+- Damaged patterns can move toward previously stored representations.
+- Unfamiliar patterns may be partially reshaped toward known patterns.
+
+The distinction is intentional.
+
+**HypercubeHopfield retrieves stored patterns. HypercubeHopfield1984 investigates how stored experience can reshape an incoming pattern.**
+
+**Python package:** `hypercube-hopfield1984`
+
+---
+
+## Predictive World Modeling
+
+### [HypercubeWorldModel](https://github.com/dliptak001/HypercubeWorldModel)
+
+**Learning how internal representations change in response to actions.**
+
+A world model attempts to predict how a system will evolve.
+
+Rather than predicting directly from raw observations, HypercubeWorldModel works with compact internal representations called **latent codes**.
+
+The architecture uses frozen hypercube reservoir encoders to transform observations into structured representations.
+
+A portion of the resulting hypercube state is retained as the latent code.
+
+A locally connected predictor then learns how that code changes when an action is applied.
+
+The basic objective is:
+
+**Given the current internal representation and an action, predict the next internal representation.**
+
+This project explores whether hypercube-based representations can provide a useful foundation for learning system dynamics.
+
+The core implementation has no third-party dependencies.
+
+**Python package:** `hypercube-worldmodel`
+
+---
+
+## Research Data
+
+### [HypercubeAIData](https://github.com/dliptak001/HypercubeAIData)
+
+HypercubeAIData provides datasets used in experiments across the ecosystem.
+
+Datasets are distributed as downloadable release assets rather than stored directly in the source repository.
+
+The published `RamanSpectraLCOHard` dataset contains synthetic Raman spectroscopy data with known baseline and peak components.
+
+It includes:
+
+- **10,000 training spectra**
+- **2,000 validation spectra**
+- **2,048 data points per spectrum**
+- Ground-truth baseline and peak information
+
+These datasets support reproducible experiments involving spectral processing and neural architectures.
+
+---
+
+## Project Catalog
+
+The following table provides a quick reference to the ecosystem.
+
+| Project | Primary Purpose | Python Package |
+|---|---|---|
+| [HypercubeCNN](https://github.com/dliptak001/HypercubeCNN) | Hypercube convolutional neural network | `hypercube-cnn` |
+| [HypercubeLCN](https://github.com/dliptak001/HypercubeLCN) | Fully trainable locally connected network | `hypercube-lcn` |
+| [HypercubeESN](https://github.com/dliptak001/HypercubeESN) | Reservoir computing with temporal memory | `hypercube-esn` |
+| [HypercubeRC](https://github.com/dliptak001/HypercubeRC) | Original reservoir implementation; superseded | `hypercube-rc` |
+| [FractalHypercubeRC](https://github.com/dliptak001/FractalHypercubeRC) | Experimental hierarchical reservoirs; discontinued | — |
+| [HypercubeEtalon](https://github.com/dliptak001/HypercubeEtalon) | Antipodal geometric transformation | `hypercube-etalon` |
+| [HypercubeWTF](https://github.com/dliptak001/HypercubeWTF) | Synthetic-time reservoir processing | `hypercube-wtf` |
+| [HypercubeCascade](https://github.com/dliptak001/HypercubeCascade) | Combined geometric and dynamical preprocessing | `hypercube-cascade` |
+| [HypercubeHopfield](https://github.com/dliptak001/HypercubeHopfield) | Associative pattern retrieval | `hypercube-hopfield` |
+| [HypercubeHopfield1984](https://github.com/dliptak001/HypercubeHopfield1984) | Associative pattern shaping | `hypercube-hopfield1984` |
+| [HypercubeWorldModel](https://github.com/dliptak001/HypercubeWorldModel) | Predictive latent-state modeling | `hypercube-worldmodel` |
+| [HypercubeAIData](https://github.com/dliptak001/HypercubeAIData) | Experimental datasets | — |
+
+Each repository contains its own documentation, implementation details, and examples.
+
+---
+
+## Research Philosophy
+
+HypercubeAI is guided by a simple principle:
+
+**Explore what becomes possible when neural computation is built around a mathematically structured topology.**
+
+The Boolean hypercube provides several attractive structural properties, but those properties alone do not guarantee better neural networks.
+
+The research therefore focuses on understanding:
+
+- How information propagates through sparse hypercube connectivity.
+- How hypercube geometry influences learning and representation.
+- Whether fixed reservoir dynamics can reduce training complexity.
+- How different neural architectures can share a common computational geometry.
+- Where hypercube-based approaches offer measurable advantages over conventional methods.
+
+The ecosystem includes successful implementations, ongoing experiments, and documented negative results.
+
+All contribute repository.
+
+The primary implementations are written in C++, with Python packages available for many components.
+
+For example:
+
+```bash
+pip install hypercube-cnn
+pip install hypercube-esn
+pip install hypercube-wtf
+```
+
+For installation instructions, API documentation, and working examples, visit the corresponding project repository.
+
+### Suggested Starting Points
+
+**Interested in neural network architectures?**
+
+Start with [HypercubeCNN](https://github.com/dliptak001/HypercubeCNN).
+
+**Interested in time-series processing or reservoir computing?**
+
+Explore [HypercubeESN](https://github.com/dliptak001/HypercubeESN).
+
+**Interested in unconventional approaches to static data?**
+
+Investigate https://github.com/dliptak001/HypercubeWTF.
+
+**Interested in associative memory?**
+
+Begin with [HypercubeHopfield](https://github.com/dliptak001/HypercubeHopfield).
+
+---
+
+## Terminology
+
+A few concepts appear throughout the ecosystem.
+
+| Term | Meaning |
+|---|---|
+| **DIM** | Number of dimensions in the Boolean hypercube |
+| **N** | Number of vertices, calculated as `2^DIM` |
+| **Vertex** | A computational location identified by a binary address |
+| **XOR** | Bitwise operation used to calculate neighboring vertices |
+| **Hamming distance** | Number of differing bits between two vertex addresses |
+| **Hamming ball** | Set of vertices within a specified Hamming distance |
+| **Antipode** | The opposite vertex, obtained by flipping every address bit |
+| **Etalon** | A transformation mixing values between antipodal vertices |
+| **Reservoir** | A recurrent network with fixed internal weights |
+| **Delay line** | Stored history of a vertex's previous states |
+| **Readout** | A trained component that interprets network states |
+| **Latent code** | A compact representation of input information |
+| **Face** | A lower-dimensional subcube of a hypercube |
+| **Shaper** | An associative system that moves an input toward stored patterns |
+
+---
+
+## Organization and Development
+
+HypercubeAI is the umbrella name for this family of experimental neural computing projects.
+
+The individual repositories are currently hosted under the [dliptak001 GitHub account](https://github.com/dliptak001).
+
+This preserves existing repository URLs, build workflows, and package distribution metadata.
+
+Each repository maintains its own issues, documentation, and development history.
+
+The code repositories are released under the **Apache License 2.0**.
+
+**Maintainer:** [David Liptak](https://github.com/dliptak001)
+
+---
+
+## Closing Perspective
+
+The Boolean hypercube offers an unusual combination of properties:
+
+**Sparse connections. Predictable geometry. Short paths across large networks.**
+
+HypercubeAI explores what happens when these properties become the foundation of neural computation rather than incidental implementation details.
+
+The work remains experimental, and many questions are still open.
+
+But the underlying motivation is straightforward:
+
+> **Can the geometry of a neural network become an advantage in how it learns, remembers, and processes information?**
+
+That is the question driving HypercubeAI.
