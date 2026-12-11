@@ -394,6 +394,12 @@ The research therefore focuses on understanding:
 
 The ecosystem includes successful implementations, ongoing experiments, and documented negative results.
 
+---
+
+## Getting Started
+
+Each HypercubeAI project is maintained as an independent repository.
+
 The primary implementations are written in C++, with Python packages available for many components.
 
 For example:
