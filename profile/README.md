@@ -90,6 +90,20 @@ Each project approaches the same underlying geometry from a different computatio
 
 ## Learned Neural Networks
 
+### [HypercubeLCN](https://github.com/dliptak001/HypercubeLCN)
+
+**A fully trainable, locally connected neural network.**
+
+HypercubeLCN explores what happens when the hypercube itself becomes the trainable network.
+
+Unlike architectures that use fixed reservoir weights, HypercubeLCN trains its connections directly.
+
+Information moves through successive layers of vertex states, with learned transformations operating along the hypercube's edges.
+
+The objective is to investigate whether structured, sparse connectivity can support effective deep learning without requiring dense connections between neurons.
+
+**Python package:** `hypercube-lcn`
+
 ### [HypercubeCNN](https://github.com/dliptak001/HypercubeCNN)
 
 **Convolutional learning on the Boolean hypercube.**
@@ -107,20 +121,6 @@ HypercubeCNN also serves as the learned readout for several other projects in th
 This allows reservoir and preprocessing architectures to preserve hypercube geometry throughout their processing pipelines.
 
 **Python package:** `hypercube-cnn`
-
-### [HypercubeLCN](https://github.com/dliptak001/HypercubeLCN)
-
-**A fully trainable, locally connected neural network.**
-
-HypercubeLCN explores what happens when the hypercube itself becomes the trainable network.
-
-Unlike architectures that use fixed reservoir weights, HypercubeLCN trains its connections directly.
-
-Information moves through successive layers of vertex states, with learned transformations operating along the hypercube's edges.
-
-The objective is to investigate whether structured, sparse connectivity can support effective deep learning without requiring dense connections between neurons.
-
-**Python package:** `hypercube-lcn`
 
 ---
 
