@@ -455,19 +455,3 @@ A few concepts appear throughout the ecosystem.
 | **Face** | A lower-dimensional subcube of a hypercube |
 | **Shaper** | An associative system that moves an input toward stored patterns |
 
----
-
-## Organization and Development
-
-HypercubeAI is the umbrella name for this family of experimental neural computing projects.
-
-The individual repositories are currently hosted under the [dliptak001 GitHub account](https://github.com/dliptak001).
-
-This preserves existing repository URLs, build workflows, and package distribution metadata.
-
-Each repository maintains its own issues, documentation, and development history.
-
-The code repositories are released under the **Apache License 2.0**.
-
-**Maintainer:** [David Liptak](https://github.com/dliptak001)
-
