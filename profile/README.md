@@ -471,20 +471,3 @@ The code repositories are released under the **Apache License 2.0**.
 
 **Maintainer:** [David Liptak](https://github.com/dliptak001)
 
----
-
-## Closing Perspective
-
-The Boolean hypercube offers an unusual combination of properties:
-
-**Sparse connections. Predictable geometry. Short paths across large networks.**
-
-HypercubeAI explores what happens when these properties become the foundation of neural computation rather than incidental implementation details.
-
-The work remains experimental, and many questions are still open.
-
-But the underlying motivation is straightforward:
-
-> **Can the geometry of a neural network become an advantage in how it learns, remembers, and processes information?**
-
-That is the question driving HypercubeAI.
