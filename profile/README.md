@@ -8,9 +8,9 @@
 
 The Boolean hypercube offers an intriguing foundation for exploring this question.
 
-Rather than designing connectivity separately for each neural architecture, HypercubeAI investigates whether a common mathematical topology can support multiple forms of neural computation, including convolutional networks, reservoir computing, associative memory, and predictive modeling.
+HypercubeAI is a quest to systematically re-implement classical neural architectures (convolutional networks, locally connected networks, reservoir computing, associative memory, and predictive models) on a Boolean hypercube topology instead of Euclidean grids or random graphs.
 
-The central hypothesis is that **network topology itself can contribute to computational efficiency, information propagation, and learning behavior**, potentially enabling neural architectures that balance sparse local computation with efficient global communication.
+The central thesis is that **the hypercube's algebraic structure, meaning its vertex-transitive symmetry, Hamming geometry, and bitwise addressing, can serve as a first-class computational substrate.** Topology is not just where the computation happens. It is part of the computation, contributing to efficiency, information propagation, and learning behavior.
 
 HypercubeAI is an ongoing research and engineering effort. Its purpose is not to claim superiority over conventional neural architectures, but to investigate where the distinctive properties of Boolean hypercube geometry offer measurable advantages.
 
@@ -27,9 +27,9 @@ More importantly, the maximum shortest-path distance between any two vertices is
 This creates a compelling combination of structural properties:
 
 - **Sparse connectivity:** Each vertex connects to only `log₂(N)` neighbors.
-- **Short communication paths:** Any two vertices are separated by at most `log₂(N)` edges.
-- **Implicit topology:** Connections are calculated using bitwise XOR operations rather than stored adjacency structures.
-- **Uniform geometry:** Every vertex has identical connectivity and equivalent structural properties.
+- **Vertex-transitive symmetry:** Every vertex looks the same, with identical connectivity and equivalent structural properties.
+- **Hamming geometry:** The shortest path between two vertices is the number of bits in which their addresses differ, at most `log₂(N)` edges.
+- **Bitwise addressing:** Neighbors are computed with a single XOR rather than stored in an adjacency list.
 - **Scalable organization:** Network size grows exponentially with dimension, while vertex degree and graph diameter grow logarithmically.
 
 For perspective, a hypercube containing **1,048,576 vertices requires only 20 neighbors per vertex, yet no two vertices are more than 20 edges apart.**
