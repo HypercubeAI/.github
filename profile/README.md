@@ -2,17 +2,11 @@
 
 ### Exploring the Boolean Hypercube as a Neural Computational Substrate
 
-**HypercubeAI** is an experimental artificial intelligence ecosystem built around a fundamental architectural question:
-
-> **Can a neural network maintain sparse, mathematically predictable connectivity while enabling information to traverse large networks through remarkably short paths?**
-
-The Boolean hypercube offers an intriguing foundation for exploring this question.
-
 HypercubeAI is a quest to systematically re-implement classical neural architectures (convolutional networks, locally connected networks, reservoir computing, associative memory, and predictive models) on a Boolean hypercube topology instead of Euclidean grids or random graphs.
 
 The central thesis is that **the hypercube's algebraic structure, meaning its vertex-transitive symmetry, Hamming geometry, and bitwise addressing, can serve as a first-class computational substrate.** Topology is not just where the computation happens. It is part of the computation, contributing to efficiency, information propagation, and learning behavior.
 
-HypercubeAI is an ongoing research and engineering effort. Its purpose is not to claim superiority over conventional neural architectures, but to investigate where the distinctive properties of Boolean hypercube geometry offer measurable advantages.
+This is an ongoing research and engineering effort. Its purpose is not to claim superiority over conventional neural architectures, but to investigate where the distinctive properties of Boolean hypercube geometry offer measurable advantages.
 
 ---
 
